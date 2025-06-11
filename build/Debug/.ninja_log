@@ -26,3 +26,5 @@
 2712	2988	7703207220977653	steering_wheel.elf	934f0b430dfff266
 6	46	0	CMakeFiles/clean.additional	98374df07ddc0872
 46	72	0	clean	529518bdb38c021b
+106	1154	7711054666192789	CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj	17ad7ae8671d0bd1
+1155	2494	7711054679328750	steering_wheel.elf	934f0b430dfff266

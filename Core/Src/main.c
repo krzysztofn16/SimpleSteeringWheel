@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -52,6 +52,7 @@ UART_HandleTypeDef huart1;
 uint8_t button_check_flag = 0;
 uint8_t action = 255;
 uint32_t adc_value = 0;
+const char message[] = "Hello world!\r\n";
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -148,6 +149,8 @@ int main(void)
       Error_Handler();  // failed to send
   }
 
+  // UART sending message
+  HAL_UART_Transmit(&huart1, (uint8_t*)message, strlen(message), HAL_MAX_DELAY);
   /* USER CODE END 2 */
 
   /* Infinite loop */

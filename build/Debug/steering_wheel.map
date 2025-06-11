@@ -2387,8 +2387,6 @@ Discarded input sections
                 0x00000000       0x12 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.HAL_UART_MspDeInit
                 0x00000000       0x12 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .text.HAL_UART_Transmit
-                0x00000000      0x116 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.HAL_UART_Receive
                 0x00000000      0x12e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.HAL_UART_Transmit_IT
@@ -2469,16 +2467,12 @@ Discarded input sections
                 0x00000000       0x3c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.UART_DMAError
                 0x00000000       0x94 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .text.UART_WaitOnFlagUntilTimeout
-                0x00000000       0xb2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.UART_Start_Receive_IT
                 0x00000000       0x72 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.UART_Start_Receive_DMA
                 0x00000000      0x134 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.UART_EndTxTransfer
                 0x00000000       0x4e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .text.UART_EndRxTransfer
-                0x00000000       0xc4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.UART_DMAAbortOnError
                 0x00000000       0x28 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.UART_DMATxAbortCallback
@@ -2534,6 +2528,20 @@ Discarded input sections
  .debug_macro   0x00000000      0x8ed cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .debug_macro   0x00000000      0x28e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .debug_macro   0x00000000       0x83 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .group         0x00000000        0xc CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
@@ -3069,7 +3077,7 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
                 0x08000000                g_pfnVectors
                 0x0800010c                        . = ALIGN (0x4)
 
-.text           0x0800010c     0x3674
+.text           0x0800010c     0x3914
                 0x0800010c                        . = ALIGN (0x4)
  *(.text)
  .text          0x0800010c       0x40 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
@@ -3285,219 +3293,230 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
  .text.HAL_UART_Init
                 0x08002c60       0xa0 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
                 0x08002c60                HAL_UART_Init
+ .text.HAL_UART_Transmit
+                0x08002d00      0x116 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
+                0x08002d00                HAL_UART_Transmit
+ .text.UART_WaitOnFlagUntilTimeout
+                0x08002e16       0xb2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
+ .text.UART_EndRxTransfer
+                0x08002ec8       0xc4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
  .text.UART_SetConfig
-                0x08002d00      0x11c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .text.main     0x08002e1c      0x1c0 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
-                0x08002e1c                main
+                0x08002f8c      0x11c cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
+ .text.main     0x080030a8      0x1d4 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x080030a8                main
  .text.SystemClock_Config
-                0x08002fdc       0xb2 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
-                0x08002fdc                SystemClock_Config
- *fill*         0x0800308e        0x2 
+                0x0800327c       0xb2 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x0800327c                SystemClock_Config
+ *fill*         0x0800332e        0x2 
  .text.MX_ADC1_Init
-                0x08003090       0x7c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x08003330       0x7c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .text.MX_CAN_Init
-                0x0800310c       0x6c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x080033ac       0x6c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .text.MX_TIM2_Init
-                0x08003178       0x98 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x08003418       0x98 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .text.MX_USART1_UART_Init
-                0x08003210       0x54 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x080034b0       0x54 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .text.MX_GPIO_Init
-                0x08003264      0x120 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x08003504      0x120 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
  .text.HAL_TIM_PeriodElapsedCallback
-                0x08003384       0x28 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
-                0x08003384                HAL_TIM_PeriodElapsedCallback
+                0x08003624       0x28 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x08003624                HAL_TIM_PeriodElapsedCallback
  .text.poll_buttons
-                0x080033ac       0x60 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
-                0x080033ac                poll_buttons
+                0x0800364c       0x60 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x0800364c                poll_buttons
  .text.Error_Handler
-                0x0800340c       0x2c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
-                0x0800340c                Error_Handler
+                0x080036ac       0x2c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x080036ac                Error_Handler
  .text.NMI_Handler
-                0x08003438        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003438                NMI_Handler
+                0x080036d8        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080036d8                NMI_Handler
  .text.HardFault_Handler
-                0x08003440        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003440                HardFault_Handler
+                0x080036e0        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080036e0                HardFault_Handler
  .text.MemManage_Handler
-                0x08003448        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003448                MemManage_Handler
+                0x080036e8        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080036e8                MemManage_Handler
  .text.BusFault_Handler
-                0x08003450        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003450                BusFault_Handler
+                0x080036f0        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080036f0                BusFault_Handler
  .text.UsageFault_Handler
-                0x08003458        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003458                UsageFault_Handler
+                0x080036f8        0x8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x080036f8                UsageFault_Handler
  .text.SVC_Handler
-                0x08003460        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003460                SVC_Handler
+                0x08003700        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x08003700                SVC_Handler
  .text.DebugMon_Handler
-                0x0800346c        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x0800346c                DebugMon_Handler
+                0x0800370c        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x0800370c                DebugMon_Handler
  .text.PendSV_Handler
-                0x08003478        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003478                PendSV_Handler
+                0x08003718        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x08003718                PendSV_Handler
  .text.SysTick_Handler
-                0x08003484        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003484                SysTick_Handler
+                0x08003724        0xc CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x08003724                SysTick_Handler
  .text.CAN1_RX1_IRQHandler
-                0x08003490       0x14 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x08003490                CAN1_RX1_IRQHandler
+                0x08003730       0x14 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x08003730                CAN1_RX1_IRQHandler
  .text.TIM2_IRQHandler
-                0x080034a4       0x14 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
-                0x080034a4                TIM2_IRQHandler
+                0x08003744       0x14 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+                0x08003744                TIM2_IRQHandler
  .text.HAL_MspInit
-                0x080034b8       0x64 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
-                0x080034b8                HAL_MspInit
+                0x08003758       0x64 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+                0x08003758                HAL_MspInit
  .text.HAL_ADC_MspInit
-                0x0800351c       0x78 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
-                0x0800351c                HAL_ADC_MspInit
+                0x080037bc       0x78 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+                0x080037bc                HAL_ADC_MspInit
  .text.HAL_CAN_MspInit
-                0x08003594       0xa8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
-                0x08003594                HAL_CAN_MspInit
+                0x08003834       0xa8 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+                0x08003834                HAL_CAN_MspInit
  .text.HAL_TIM_Base_MspInit
-                0x0800363c       0x48 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
-                0x0800363c                HAL_TIM_Base_MspInit
+                0x080038dc       0x48 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+                0x080038dc                HAL_TIM_Base_MspInit
  .text.HAL_UART_MspInit
-                0x08003684       0x98 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
-                0x08003684                HAL_UART_MspInit
+                0x08003924       0x98 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+                0x08003924                HAL_UART_MspInit
  .text.Reset_Handler
-                0x0800371c       0x48 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
-                0x0800371c                Reset_Handler
+                0x080039bc       0x48 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
+                0x080039bc                Reset_Handler
  .text.Default_Handler
-                0x08003764        0x2 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
-                0x08003764                RTC_Alarm_IRQHandler
-                0x08003764                EXTI2_IRQHandler
-                0x08003764                TIM1_CC_IRQHandler
-                0x08003764                PVD_IRQHandler
-                0x08003764                EXTI3_IRQHandler
-                0x08003764                EXTI0_IRQHandler
-                0x08003764                I2C2_EV_IRQHandler
-                0x08003764                ADC1_2_IRQHandler
-                0x08003764                SPI1_IRQHandler
-                0x08003764                TAMPER_IRQHandler
-                0x08003764                DMA1_Channel4_IRQHandler
-                0x08003764                USART3_IRQHandler
-                0x08003764                RTC_IRQHandler
-                0x08003764                DMA1_Channel7_IRQHandler
-                0x08003764                TIM4_IRQHandler
-                0x08003764                I2C1_EV_IRQHandler
-                0x08003764                DMA1_Channel6_IRQHandler
-                0x08003764                TIM3_IRQHandler
-                0x08003764                RCC_IRQHandler
-                0x08003764                TIM1_TRG_COM_IRQHandler
-                0x08003764                DMA1_Channel1_IRQHandler
-                0x08003764                Default_Handler
-                0x08003764                EXTI15_10_IRQHandler
-                0x08003764                EXTI9_5_IRQHandler
-                0x08003764                SPI2_IRQHandler
-                0x08003764                DMA1_Channel5_IRQHandler
-                0x08003764                EXTI4_IRQHandler
-                0x08003764                USB_LP_CAN1_RX0_IRQHandler
-                0x08003764                USB_HP_CAN1_TX_IRQHandler
-                0x08003764                DMA1_Channel3_IRQHandler
-                0x08003764                TIM1_UP_IRQHandler
-                0x08003764                WWDG_IRQHandler
-                0x08003764                TIM1_BRK_IRQHandler
-                0x08003764                EXTI1_IRQHandler
-                0x08003764                USART2_IRQHandler
-                0x08003764                I2C2_ER_IRQHandler
-                0x08003764                DMA1_Channel2_IRQHandler
-                0x08003764                CAN1_SCE_IRQHandler
-                0x08003764                FLASH_IRQHandler
-                0x08003764                USART1_IRQHandler
-                0x08003764                I2C1_ER_IRQHandler
-                0x08003764                USBWakeUp_IRQHandler
+                0x08003a04        0x2 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
+                0x08003a04                RTC_Alarm_IRQHandler
+                0x08003a04                EXTI2_IRQHandler
+                0x08003a04                TIM1_CC_IRQHandler
+                0x08003a04                PVD_IRQHandler
+                0x08003a04                EXTI3_IRQHandler
+                0x08003a04                EXTI0_IRQHandler
+                0x08003a04                I2C2_EV_IRQHandler
+                0x08003a04                ADC1_2_IRQHandler
+                0x08003a04                SPI1_IRQHandler
+                0x08003a04                TAMPER_IRQHandler
+                0x08003a04                DMA1_Channel4_IRQHandler
+                0x08003a04                USART3_IRQHandler
+                0x08003a04                RTC_IRQHandler
+                0x08003a04                DMA1_Channel7_IRQHandler
+                0x08003a04                TIM4_IRQHandler
+                0x08003a04                I2C1_EV_IRQHandler
+                0x08003a04                DMA1_Channel6_IRQHandler
+                0x08003a04                TIM3_IRQHandler
+                0x08003a04                RCC_IRQHandler
+                0x08003a04                TIM1_TRG_COM_IRQHandler
+                0x08003a04                DMA1_Channel1_IRQHandler
+                0x08003a04                Default_Handler
+                0x08003a04                EXTI15_10_IRQHandler
+                0x08003a04                EXTI9_5_IRQHandler
+                0x08003a04                SPI2_IRQHandler
+                0x08003a04                DMA1_Channel5_IRQHandler
+                0x08003a04                EXTI4_IRQHandler
+                0x08003a04                USB_LP_CAN1_RX0_IRQHandler
+                0x08003a04                USB_HP_CAN1_TX_IRQHandler
+                0x08003a04                DMA1_Channel3_IRQHandler
+                0x08003a04                TIM1_UP_IRQHandler
+                0x08003a04                WWDG_IRQHandler
+                0x08003a04                TIM1_BRK_IRQHandler
+                0x08003a04                EXTI1_IRQHandler
+                0x08003a04                USART2_IRQHandler
+                0x08003a04                I2C2_ER_IRQHandler
+                0x08003a04                DMA1_Channel2_IRQHandler
+                0x08003a04                CAN1_SCE_IRQHandler
+                0x08003a04                FLASH_IRQHandler
+                0x08003a04                USART1_IRQHandler
+                0x08003a04                I2C1_ER_IRQHandler
+                0x08003a04                USBWakeUp_IRQHandler
  *(.glue_7)
- .glue_7        0x08003766        0x0 linker stubs
+ .glue_7        0x08003a06        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08003766        0x0 linker stubs
+ .glue_7t       0x08003a06        0x0 linker stubs
  *(.eh_frame)
- *fill*         0x08003766        0x2 
- .eh_frame      0x08003768        0x0 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+ *fill*         0x08003a06        0x2 
+ .eh_frame      0x08003a08        0x0 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
  *(.init)
- .init          0x08003768        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
-                0x08003768                _init
- .init          0x0800376c        0x8 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
+ .init          0x08003a08        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
+                0x08003a08                _init
+ .init          0x08003a0c        0x8 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
  *(.fini)
- .fini          0x08003774        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
-                0x08003774                _fini
- .fini          0x08003778        0x8 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
-                0x08003780                        . = ALIGN (0x4)
-                0x08003780                        _etext = .
+ .fini          0x08003a14        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crti.o
+                0x08003a14                _fini
+ .fini          0x08003a18        0x8 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtn.o
+                0x08003a20                        . = ALIGN (0x4)
+                0x08003a20                        _etext = .
 
-.vfp11_veneer   0x08003780        0x0
- .vfp11_veneer  0x08003780        0x0 linker stubs
+.vfp11_veneer   0x08003a20        0x0
+ .vfp11_veneer  0x08003a20        0x0 linker stubs
 
-.v4_bx          0x08003780        0x0
- .v4_bx         0x08003780        0x0 linker stubs
+.v4_bx          0x08003a20        0x0
+ .v4_bx         0x08003a20        0x0 linker stubs
 
-.iplt           0x08003780        0x0
- .iplt          0x08003780        0x0 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+.iplt           0x08003a20        0x0
+ .iplt          0x08003a20        0x0 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.rodata         0x08003780       0x40
-                0x08003780                        . = ALIGN (0x4)
+.rodata         0x08003a20       0x50
+                0x08003a20                        . = ALIGN (0x4)
  *(.rodata)
  *(.rodata*)
  .rodata.AHBPrescTable
-                0x08003780       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
-                0x08003780                AHBPrescTable
+                0x08003a20       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
+                0x08003a20                AHBPrescTable
  .rodata.APBPrescTable
-                0x08003790        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
-                0x08003790                APBPrescTable
+                0x08003a30        0x8 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
+                0x08003a30                APBPrescTable
  .rodata.aPLLMULFactorTable.1
-                0x08003798       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
+                0x08003a38       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
  .rodata.aPredivFactorTable.0
-                0x080037a8        0x2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
- *fill*         0x080037aa        0x2 
+                0x08003a48        0x2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
+ *fill*         0x08003a4a        0x2 
  .rodata.aPLLMULFactorTable.1
-                0x080037ac       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
+                0x08003a4c       0x10 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
  .rodata.aPredivFactorTable.0
-                0x080037bc        0x2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
-                0x080037c0                        . = ALIGN (0x4)
- *fill*         0x080037be        0x2 
+                0x08003a5c        0x2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
+ *fill*         0x08003a5e        0x2 
+ .rodata.message
+                0x08003a60        0xf CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+                0x08003a60                message
+                0x08003a70                        . = ALIGN (0x4)
+ *fill*         0x08003a6f        0x1 
 
-.ARM.extab      0x080037c0        0x0
-                0x080037c0                        . = ALIGN (0x4)
+.ARM.extab      0x08003a70        0x0
+                0x08003a70                        . = ALIGN (0x4)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x080037c0                        . = ALIGN (0x4)
+                0x08003a70                        . = ALIGN (0x4)
 
-.ARM            0x080037c0        0x0
-                0x080037c0                        . = ALIGN (0x4)
-                0x080037c0                        __exidx_start = .
+.ARM            0x08003a70        0x0
+                0x08003a70                        . = ALIGN (0x4)
+                0x08003a70                        __exidx_start = .
  *(.ARM.exidx*)
-                0x080037c0                        __exidx_end = .
-                0x080037c0                        . = ALIGN (0x4)
+                0x08003a70                        __exidx_end = .
+                0x08003a70                        . = ALIGN (0x4)
 
-.preinit_array  0x080037c0        0x0
-                0x080037c0                        . = ALIGN (0x4)
-                0x080037c0                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x08003a70        0x0
+                0x08003a70                        . = ALIGN (0x4)
+                0x08003a70                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x080037c0                        PROVIDE (__preinit_array_end = .)
-                0x080037c0                        . = ALIGN (0x4)
+                0x08003a70                        PROVIDE (__preinit_array_end = .)
+                0x08003a70                        . = ALIGN (0x4)
 
-.init_array     0x080037c0        0x4
-                0x080037c0                        . = ALIGN (0x4)
-                0x080037c0                        PROVIDE (__init_array_start = .)
+.init_array     0x08003a70        0x4
+                0x08003a70                        . = ALIGN (0x4)
+                0x08003a70                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x080037c0        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
-                0x080037c4                        PROVIDE (__init_array_end = .)
-                0x080037c4                        . = ALIGN (0x4)
+ .init_array    0x08003a70        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+                0x08003a74                        PROVIDE (__init_array_end = .)
+                0x08003a74                        . = ALIGN (0x4)
 
-.fini_array     0x080037c4        0x4
-                0x080037c4                        . = ALIGN (0x4)
+.fini_array     0x08003a74        0x4
+                0x08003a74                        . = ALIGN (0x4)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x080037c4        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+ .fini_array    0x08003a74        0x4 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x080037c8                        . = ALIGN (0x4)
-                0x080037c8                        _sidata = LOADADDR (.data)
+                0x08003a78                        . = ALIGN (0x4)
+                0x08003a78                        _sidata = LOADADDR (.data)
 
-.rel.dyn        0x080037c8        0x0
- .rel.iplt      0x080037c8        0x0 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
+.rel.dyn        0x08003a78        0x0
+ .rel.iplt      0x08003a78        0x0 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
 
-.data           0x20000000       0x30 load address 0x080037c8
+.data           0x20000000       0x30 load address 0x08003a78
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data)
@@ -3521,11 +3540,11 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
                 0x20000030                        . = ALIGN (0x4)
                 0x20000030                        _edata = .
 
-.igot.plt       0x20000030        0x0 load address 0x080037f8
+.igot.plt       0x20000030        0x0 load address 0x08003aa8
  .igot.plt      0x20000030        0x0 C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v7-m/nofp/crtbegin.o
                 0x20000030                        . = ALIGN (0x4)
 
-.bss            0x20000030      0x110 load address 0x080037f8
+.bss            0x20000030      0x110 load address 0x08003aa8
                 0x20000030                        _sbss = .
                 0x20000030                        __bss_start__ = _sbss
  *(.bss)
@@ -3554,7 +3573,7 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
                 0x20000140                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x20000140      0x600 load address 0x080037f8
+                0x20000140      0x600 load address 0x08003aa8
                 0x20000140                        . = ALIGN (0x8)
                 [!provide]                        PROVIDE (end = .)
                 0x20000140                        PROVIDE (_end = .)
@@ -3652,7 +3671,7 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
  .debug_frame   0x00003824      0x13c CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
  .debug_frame   0x00003960      0x158 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
 
-.debug_info     0x00000000     0xe3ad
+.debug_info     0x00000000     0xe405
  .debug_info    0x00000000      0x222 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
  .debug_info    0x00000222      0xc50 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
  .debug_info    0x00000e72      0x704 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
@@ -3664,10 +3683,10 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
  .debug_info    0x00004050     0x2959 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
  .debug_info    0x000069a9     0x149b cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
  .debug_info    0x00007e44     0x2eed cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .debug_info    0x0000ad31     0x17e8 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
- .debug_info    0x0000c519      0xa6e CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
- .debug_info    0x0000cf87     0x13f6 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
- .debug_info    0x0000e37d       0x30 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
+ .debug_info    0x0000ad31     0x1840 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_info    0x0000c571      0xa6e CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+ .debug_info    0x0000cfdf     0x13f6 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+ .debug_info    0x0000e3d5       0x30 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
 
 .debug_abbrev   0x00000000     0x201a
  .debug_abbrev  0x00000000      0x13f cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
@@ -3751,7 +3770,7 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
  .debug_rnglists
                 0x00000ac9       0x19 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
 
-.debug_macro    0x00000000    0x17bba
+.debug_macro    0x00000000    0x1843e
  .debug_macro   0x00000000      0x1c1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
  .debug_macro   0x000001c1      0xacc cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
  .debug_macro   0x00000c8d       0x2e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
@@ -3802,11 +3821,25 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
  .debug_macro   0x000170fe      0x1c2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
  .debug_macro   0x000172c0      0x1c1 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
  .debug_macro   0x00017481      0x1c2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .debug_macro   0x00017643      0x1d7 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
- .debug_macro   0x0001781a      0x1d5 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
- .debug_macro   0x000179ef      0x1cb CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+ .debug_macro   0x00017643      0x296 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x000178d9       0x74 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x0001794d       0x24 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00017971       0x3c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x000179ad       0x34 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x000179e1      0x370 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00017d51       0x16 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00017d67       0x4a CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00017db1       0x34 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00017de5       0x10 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00017df5       0x58 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00017e4d      0x1e5 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00018032       0x10 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x00018042       0x3c CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x0001807e       0x20 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_macro   0x0001809e      0x1d5 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+ .debug_macro   0x00018273      0x1cb CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
 
-.debug_line     0x00000000     0xebb2
+.debug_line     0x00000000     0xec4e
  .debug_line    0x00000000      0x779 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
  .debug_line    0x00000779      0xfcf cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
  .debug_line    0x00001748      0x9aa cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
@@ -3818,28 +3851,28 @@ LOAD C:/ST/STM32CubeCLT_1.18.0/GNU-tools-for-STM32/bin/../lib/gcc/arm-none-eabi/
  .debug_line    0x00005f87     0x3498 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
  .debug_line    0x0000941f     0x186e cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
  .debug_line    0x0000ac8d     0x24c6 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .debug_line    0x0000d153      0x9e9 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
- .debug_line    0x0000db3c      0x7d9 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
- .debug_line    0x0000e315      0x825 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
- .debug_line    0x0000eb3a       0x78 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
+ .debug_line    0x0000d153      0xa85 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_line    0x0000dbd8      0x7d9 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+ .debug_line    0x0000e3b1      0x825 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+ .debug_line    0x0000ebd6       0x78 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
 
-.debug_str      0x00000000    0x8e3b2
- .debug_str     0x00000000    0x8e3b2 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
+.debug_str      0x00000000    0x90f5a
+ .debug_str     0x00000000    0x90f5a cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Core/Src/system_stm32f1xx.c.obj
                               0x8a345 (size before relaxing)
- .debug_str     0x0008e3b2    0x8aa29 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
- .debug_str     0x0008e3b2    0x8aa78 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
- .debug_str     0x0008e3b2    0x8a774 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
- .debug_str     0x0008e3b2    0x8a4c4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
- .debug_str     0x0008e3b2    0x8a6cb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
- .debug_str     0x0008e3b2    0x8a9c4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
- .debug_str     0x0008e3b2    0x8ab4d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj
- .debug_str     0x0008e3b2    0x8b776 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
- .debug_str     0x0008e3b2    0x8af82 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
- .debug_str     0x0008e3b2    0x8ade5 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
- .debug_str     0x0008e3b2    0x8b364 CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
- .debug_str     0x0008e3b2    0x8aaa5 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
- .debug_str     0x0008e3b2    0x8b178 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
- .debug_str     0x0008e3b2       0xb2 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
+ .debug_str     0x00090f5a    0x8aa29 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c.obj
+ .debug_str     0x00090f5a    0x8aa78 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c.obj
+ .debug_str     0x00090f5a    0x8a774 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c.obj
+ .debug_str     0x00090f5a    0x8a4c4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c.obj
+ .debug_str     0x00090f5a    0x8a6cb cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c.obj
+ .debug_str     0x00090f5a    0x8a9c4 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c.obj
+ .debug_str     0x00090f5a    0x8ab4d cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_can.c.obj
+ .debug_str     0x00090f5a    0x8b776 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c.obj
+ .debug_str     0x00090f5a    0x8af82 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c.obj
+ .debug_str     0x00090f5a    0x8ade5 cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir/__/__/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c.obj
+ .debug_str     0x00090f5a    0x8df2f CMakeFiles/steering_wheel.dir/Core/Src/main.c.obj
+ .debug_str     0x00090f5a    0x8aaa5 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_it.c.obj
+ .debug_str     0x00090f5a    0x8b178 CMakeFiles/steering_wheel.dir/Core/Src/stm32f1xx_hal_msp.c.obj
+ .debug_str     0x00090f5a       0xb2 CMakeFiles/steering_wheel.dir/startup_stm32f103xb.s.obj
 
 .debug_line_str
                 0x00000000       0x96
