@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <string.h>
+#include <basic_os.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -53,6 +54,21 @@ uint8_t button_check_flag = 0;
 uint8_t action = 255;
 uint32_t adc_value = 0;
 const char message[] = "Hello world!\r\n";
+
+uint8_t TaskTableFlags[SCHEDULE_TASK_TIMING] = {0,0,0,0,0}; // 20ms count every time, etc...
+                                           // 120ms count every 6 time, 
+                                           // 320ms count every 16, 
+                                           // 500ms count every 25, 
+                                           // 1000ms count every 50
+volatile uint8_t TaskTableExecFlags = 0;  // define the global flag
+
+uint8_t exe_task;
+
+uint32_t TxMailbox;
+CAN_TxHeaderTypeDef TxHeader;
+
+uint8_t TxData[8] = {0xAB, 0xCD, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -68,16 +84,6 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-#define NUM_BUTTONS 3
-#define DEBOUNCE_STABLE_COUNT 3
-
-typedef struct {
-    GPIO_TypeDef* port;
-    uint16_t pin;
-    uint8_t stable_state;
-    uint8_t last_sample;
-    uint8_t counter;
-} Button;
 
 Button buttons[NUM_BUTTONS] = {
     {GPIOA, GPIO_PIN_1, 0, 0, 0},
@@ -126,19 +132,11 @@ int main(void)
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
 
-  HAL_StatusTypeDef status = HAL_ERROR;
-
   HAL_ADC_Start(&hadc1); 
   HAL_TIM_Base_Start_IT(&htim2);  // Enable TIM2 with interrupt
-  
-  
   HAL_CAN_Start(&hcan);
   HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
 
-  uint32_t TxMailbox;
-  uint8_t TxData[8] = {0xAB, 0xCD, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-
-  CAN_TxHeaderTypeDef TxHeader;
   TxHeader.DLC = 2; // data length
   TxHeader.IDE = CAN_ID_STD;
   TxHeader.RTR = CAN_RTR_DATA;
@@ -151,6 +149,10 @@ int main(void)
 
   // UART sending message
   HAL_UART_Transmit(&huart1, (uint8_t*)message, strlen(message), HAL_MAX_DELAY);
+
+  /* checking flags table */
+  StartOS();
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -161,52 +163,14 @@ int main(void)
     
     /* USER CODE BEGIN 3 */
 
-    /* Check if 20ms timer flag is set */
-    if (button_check_flag) {
-        button_check_flag = 0;
-        action = poll_buttons();
-    }
 
-    switch (action) {
-      case 0:
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET); // turn ON LED (active-low)
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_RESET);
-        action = 255;
-        break;
-      case 1:
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET); // turn OFF LED
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET); // turn OFF LED
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_SET); // turn OFF LED
-        action = 255;
-        break;
-      case 2:
-        status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData, &TxMailbox);
-        if(status == HAL_OK){
-          HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-          HAL_Delay(200);
-          HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-          HAL_Delay(200);
-          HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-          HAL_Delay(200);
-          HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-          HAL_Delay(200);
-          status = HAL_ERROR;
-        }
-        action = 255;
-        break;
-      case 255:
-        // Error_Handler();
-        break;
-    }
-
-    // === Potentiometer ADC Read ===
-    if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
-    {
-      adc_value = HAL_ADC_GetValue(&hadc1); // 0–4095
-      if(adc_value>3000) HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-    }
-    //HAL_ADC_Start(&hadc1); //no need due to it's continous mode
+    // // === Potentiometer ADC Read ===
+    // if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
+    // {
+    //   adc_value = HAL_ADC_GetValue(&hadc1); // 0–4095
+    //   if(adc_value>3000) HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
+    // }
+    // //HAL_ADC_Start(&hadc1); //no need due to it's continous mode
 
   }
   /* USER CODE END 3 */
@@ -484,23 +448,41 @@ static void MX_GPIO_Init(void)
 /* Timer Callback - triggers every 20ms */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
+
   if (htim->Instance == TIM2)
   {
-    button_check_flag = 1;
-  }
-}
+    //button_check_flag = 1;
+    /*
+      it needs to return just info which task to execute -> binary table
 
-uint8_t poll_buttons(void) {
-  for (int i = 0; i < NUM_BUTTONS; i++) {
-      uint8_t sample = HAL_GPIO_ReadPin(buttons[i].port, buttons[i].pin);
+      it handles to execute whole cycle so 50 ticks
 
+      TaskTableFlags can be edited only here, so return is clean !!! 
 
-      if (sample == GPIO_PIN_RESET) {
+      todo: TableExec when changed needs to be protected to not use it in other processes
+    */
+    TaskTableFlags[0]++;
+    TaskTableExecFlags |= (1u<<0u); // set byte zero
 
-        return (uint8_t)i;
+    if(TaskTableFlags[0]%6==0){
+      TaskTableFlags[1]++;
+      TaskTableExecFlags |= (1u<<1u);
+    }
+    if(TaskTableFlags[0]%16 == 0){
+      TaskTableFlags[2]++;
+      TaskTableExecFlags |= (1u<<2u);
+    }
+    if(TaskTableFlags[0]%25 == 0){
+      TaskTableFlags[3]++;
+      TaskTableExecFlags |= (1u<<3u);
+    }
+    if(TaskTableFlags[0]%50 == 0){
+      for(uint8_t i=0;i<MAX_TASKS;i++){
+        TaskTableFlags[i] =0;
       }
+      TaskTableExecFlags |= (1u<<4u);
+    }
   }
-  return (uint8_t)255;
 }
 /* USER CODE END 4 */
 

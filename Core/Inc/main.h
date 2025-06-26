@@ -31,12 +31,28 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#define NUM_BUTTONS 3
+#define DEBOUNCE_STABLE_COUNT 3
+
+typedef struct {
+    GPIO_TypeDef* port;
+    uint16_t pin;
+    uint8_t stable_state;
+    uint8_t last_sample;
+    uint8_t counter;
+} Button;
+
+extern Button buttons[NUM_BUTTONS];
 
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
+extern CAN_HandleTypeDef hcan;
 
+extern uint32_t TxMailbox;
+extern uint8_t TxData[8];
+extern CAN_TxHeaderTypeDef TxHeader;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
