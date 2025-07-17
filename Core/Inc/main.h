@@ -34,12 +34,12 @@ extern "C" {
 #define NUM_BUTTONS 3
 #define DEBOUNCE_STABLE_COUNT 3
 
+/* PORT; PIN; FUNCTION; STATE; CALIBID */
 typedef struct {
     GPIO_TypeDef* port;
     uint16_t pin;
-    uint8_t stable_state;
-    uint8_t last_sample;
-    uint8_t counter;
+    uint16_t state; // LSB=state; 1 is clicked- 0 not clicked, rest bits=counter
+    uint8_t calib_id;
 } Button;
 
 extern Button buttons[NUM_BUTTONS];
@@ -50,9 +50,12 @@ extern Button buttons[NUM_BUTTONS];
 /* USER CODE BEGIN ET */
 extern CAN_HandleTypeDef hcan;
 
+//RANDOM MESSAGE
 extern uint32_t TxMailbox;
 extern uint8_t TxData[8];
 extern CAN_TxHeaderTypeDef TxHeader;
+
+extern uint8_t error_counter;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/

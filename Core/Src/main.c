@@ -50,6 +50,7 @@ TIM_HandleTypeDef htim2;
 UART_HandleTypeDef huart1;
 
 /* USER CODE BEGIN PV */
+uint8_t error_counter = 0;
 uint8_t button_check_flag = 0;
 uint8_t action = 255;
 uint32_t adc_value = 0;
@@ -66,7 +67,6 @@ uint8_t exe_task;
 
 uint32_t TxMailbox;
 CAN_TxHeaderTypeDef TxHeader;
-
 uint8_t TxData[8] = {0xAB, 0xCD, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 /* USER CODE END PV */
@@ -86,9 +86,9 @@ static void MX_TIM2_Init(void);
 /* USER CODE BEGIN 0 */
 
 Button buttons[NUM_BUTTONS] = {
-    {GPIOA, GPIO_PIN_1, 0, 0, 0},
-    {GPIOA, GPIO_PIN_2, 0, 0, 0},
-    {GPIOA, GPIO_PIN_3, 0, 0, 0}
+    {GPIOA, GPIO_PIN_1, 0, 0},
+    {GPIOA, GPIO_PIN_2, 0, 0},
+    {GPIOA, GPIO_PIN_3, 0, 0}
     // ...
 };
 
