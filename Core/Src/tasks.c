@@ -1,17 +1,9 @@
 #include "tasks.h"
-#include "main.h"
-
-uint8_t TxData_EngineStart[8]       = {0x92, 0xC4, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-uint8_t TxData_TurnOnRadio[8]       = {0x9A, 0xD7, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-uint8_t TxData_SwitchDriveMode[8]   = {0x9b, 0xe9, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; //message increment value for drive mode
-uint8_t TxData_TurnOnSportESCOff[8] = {0x9b, 0xf9, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-uint8_t TxData_TurnOnWhipers[8]     = {0x42, 0xa4, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-uint8_t TxData_Whipers_CleanSpray[8]= {0x42, 0xc6, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 // Actual task implementations:
 void check_buttons(void){
 
-    TxHeader.DLC = 2; // data length
+    TxHeader.DLC = CAN_DLC_GENERIC; // data length
     TxHeader.IDE = CAN_ID_STD;
     TxHeader.RTR = CAN_RTR_DATA;
     TxHeader.StdId = 0x123;
@@ -28,7 +20,7 @@ void check_buttons(void){
                 sample = HAL_GPIO_ReadPin(buttons[i].port, buttons[i].pin);
                 if (sample == GPIO_PIN_RESET) {
                     // button is clicked - count and set state
-                    button_counter++;                        
+                    button_counter++;   
                     buttons[i].state|=0x01;
                     buttons[i].state |= (button_counter<<1);
                 }else{
@@ -94,7 +86,8 @@ void check_buttons(void){
 
                 //single click - needs to count 10
                 if(button_counter > BUTTON_SINGLE_CLICK && button_counter < BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0)){
-                    status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_SwitchDriveMode, &TxMailbox);
+                    //status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_SwitchDriveMode, &TxMailbox);
+                    status = DriveModeFSM_Switch();
                     //error_check
                     if(status == HAL_ERROR){
                         error_counter++;
@@ -161,12 +154,12 @@ void check_buttons(void){
     }
 }
 
-void provide_details_about_RPM(void)
-{
-    // Send CAN message
-}
+// void provide_details_about_RPM(void)
+// {
+//     // Send CAN message
+// }
 
-void read_button_task(void)
-{
-    // Read button states
-}
+// void read_button_task(void)
+// {
+//     // Read button states
+// }

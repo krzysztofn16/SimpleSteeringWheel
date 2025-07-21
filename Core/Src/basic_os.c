@@ -2,8 +2,8 @@
 
 const TaskFunc task_table[MAX_TASKS] = {
     task1,  //TASK_CHECK_BUTTONS_20ms
-    task2,   //TASK_ADJUST_DRIVE_MODE_120ms
-    task3
+    // task2,   //TASK_ADJUST_DRIVE_MODE_120ms
+    // task3
 };
 
 /**
