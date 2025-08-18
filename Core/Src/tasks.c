@@ -29,33 +29,44 @@ void check_buttons(void){
                 }
                 //single click - needs to count 2
                 if(button_counter > BUTTON_SINGLE_CLICK && button_counter < BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x00)){
-                    status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_EngineStart, &TxMailbox);
-                    // imitation of starter signs
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
-                    HAL_Delay(100);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
-                    HAL_Delay(100);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
-                    HAL_Delay(100);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
-                    HAL_Delay(100);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
-                    HAL_Delay(100);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
-                    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
 
-                    if(status == HAL_ERROR){
+                    if(g_engine_status.engine_on != true)
+                    {
+                        status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_EngineStart, &TxMailbox);
+                        g_engine_status.engine_on = true;
+                        // imitation of starter signs
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
+                        HAL_Delay(100);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
+                        HAL_Delay(100);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
+                        HAL_Delay(100);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
+                        HAL_Delay(100);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
+                        HAL_Delay(100);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_8);
+                        HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_15);
+
+                    }else
+                    {
+                        status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_EngineStop, &TxMailbox);
+                        g_engine_status.engine_on = false;
+                    }
+
+                    if(status == HAL_ERROR)
+                    {
                         error_counter++;
                     }
                     buttons[i].state = 0x0;
