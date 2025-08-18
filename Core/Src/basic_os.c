@@ -2,8 +2,8 @@
 
 const TaskFunc task_table[MAX_TASKS] = {
     task1,  //TASK_CHECK_BUTTONS_20ms
-    // task2,   //TASK_ADJUST_DRIVE_MODE_120ms
-    // task3
+    task2,  //TASK_SEND_CAN_Messages_regularly_
+    task3,  //receive can message regularly and update data buffer task executed every 320ms
 };
 
 /**

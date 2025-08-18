@@ -1,0 +1,7 @@
+# Build folders
+build/
+
+# Drivers
+Drivers/
+
+.vscode/

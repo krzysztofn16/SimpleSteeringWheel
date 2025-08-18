@@ -51,6 +51,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/tasks.c
     Core/Src/drive_modes_fsm.c
     Core/Src/can_database.c
+    Core/Src/app_system_variables.c
     
 )
 

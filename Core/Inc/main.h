@@ -31,6 +31,7 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "can_database.h"
 #define NUM_BUTTONS 3
 #define DEBOUNCE_STABLE_COUNT 3
 
@@ -49,6 +50,7 @@ extern Button buttons[NUM_BUTTONS];
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
 extern CAN_HandleTypeDef hcan;
+extern ADC_HandleTypeDef hadc1;
 
 //RANDOM MESSAGE
 extern uint32_t TxMailbox;

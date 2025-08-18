@@ -15,7 +15,8 @@ extern const TaskFunc task_table[MAX_TASKS];
 /* TASKS ------------------------------------------------------------------*/
 typedef enum {
     TASK_CHECK_BUTTONS_20ms = 0,
-    TASK_ADJUST_DRIVE_MODE_120ms
+    TASK_ADJUST_DRIVE_MODE_120ms,
+    TASK_320ms
 } TaskID;
 
 void StartOS(void);

@@ -9,15 +9,12 @@
 #define BUTTON_SINGLE_CLICK 1
 #define BUTTON_HOLD_1sec 75 //300 - 4sec
 
-//ENGINE START MESSAGE
-extern uint8_t TxData_EngineStart[8];
-
 void check_buttons(void);
-// void send_can_task(void);
-// void read_button_task(void);
+void send_can_task(void);
+void read_can_messages(void);
 
 #define task1 check_buttons
-// #define task2 send_can_task
-// #define task3 read_button_task
+#define task2 send_can_task
+#define task3 read_can_messages
 
 #endif // TASKS_H

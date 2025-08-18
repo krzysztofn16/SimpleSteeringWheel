@@ -135,7 +135,11 @@ int main(void)
   HAL_ADC_Start(&hadc1); 
   HAL_TIM_Base_Start_IT(&htim2);  // Enable TIM2 with interrupt
   HAL_CAN_Start(&hcan);
-  HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
+  // HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING);
+  if (HAL_CAN_ActivateNotification(&hcan, CAN_IT_RX_FIFO0_MSG_PENDING) != HAL_OK)
+  {
+	  Error_Handler();
+  }
 
   TxHeader.DLC = 2; // data length
   TxHeader.IDE = CAN_ID_STD;
@@ -149,7 +153,8 @@ int main(void)
 
   // UART sending message
   HAL_UART_Transmit(&huart1, (uint8_t*)message, strlen(message), HAL_MAX_DELAY);
-
+  // Initialize all applicaltion functionalities
+  DriveModeFSM_Init();
   /* checking flags table */
   StartOS();
 
@@ -160,17 +165,8 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    
+
     /* USER CODE BEGIN 3 */
-
-
-    // // === Potentiometer ADC Read ===
-    // if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
-    // {
-    //   adc_value = HAL_ADC_GetValue(&hadc1); // 0–4095
-    //   if(adc_value>3000) HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-    // }
-    // //HAL_ADC_Start(&hadc1); //no need due to it's continous mode
 
   }
   /* USER CODE END 3 */
@@ -301,7 +297,19 @@ static void MX_CAN_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN CAN_Init 2 */
+  CAN_FilterTypeDef canfilterconfig;
 
+  canfilterconfig.FilterActivation = CAN_FILTER_ENABLE;
+  canfilterconfig.FilterBank = 0;  // which filter bank to use from the assigned ones
+  canfilterconfig.FilterFIFOAssignment = CAN_FILTER_FIFO0;
+  canfilterconfig.FilterIdHigh = 0;
+  canfilterconfig.FilterIdLow = 0;
+  canfilterconfig.FilterMaskIdHigh = 0;
+  canfilterconfig.FilterMaskIdLow = 0x0000;
+  canfilterconfig.FilterMode = CAN_FILTERMODE_IDMASK;
+  canfilterconfig.FilterScale = CAN_FILTERSCALE_32BIT;
+
+  HAL_CAN_ConfigFilter(&hcan, &canfilterconfig);
   /* USER CODE END CAN_Init 2 */
 
 }
@@ -464,11 +472,11 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     TaskTableFlags[0]++;
     TaskTableExecFlags |= (1u<<0u); // set byte zero
 
-    if(TaskTableFlags[0]%6==0){
+    if(TaskTableFlags[0]%6==0){   //after 6*20ms=120ms trigger task2
       TaskTableFlags[1]++;
       TaskTableExecFlags |= (1u<<1u);
     }
-    if(TaskTableFlags[0]%16 == 0){
+    if(TaskTableFlags[0]%16 == 0){  //after 16*20ms=120ms trigger task2
       TaskTableFlags[2]++;
       TaskTableExecFlags |= (1u<<2u);
     }
@@ -483,6 +491,19 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
       TaskTableExecFlags |= (1u<<4u);
     }
   }
+}
+
+void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
+{
+  CAN_RxHeaderTypeDef RxHeaderCAN;
+  uint8_t             RxDataCAN[8];
+
+  if(HAL_CAN_GetRxMessage(hcan,CAN_RX_FIFO0, &RxHeaderCAN, RxDataCAN) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  can_receive_handler(&RxHeaderCAN, RxDataCAN);
 }
 /* USER CODE END 4 */
 

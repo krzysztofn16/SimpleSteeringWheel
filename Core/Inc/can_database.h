@@ -2,6 +2,7 @@
 #define CAN_DATABASE_H
 
 #include "stm32f1xx_hal.h"
+#include "app_system_variables.h"
 
 //#define CAN_ID_ENGINE_START         0x123
 
@@ -16,5 +17,13 @@ extern uint8_t TxData_Super_Sport_Mode[CAN_DLC_GENERIC];
 extern uint8_t TxData_TurnOnSportESCOff[CAN_DLC_GENERIC];
 extern uint8_t TxData_TurnOnWhipers[CAN_DLC_GENERIC];
 extern uint8_t TxData_Whipers_CleanSpray[CAN_DLC_GENERIC];
+extern uint8_t TxData_SteerPosition[CAN_DLC_GENERIC];
+
+void can_receive_handler(const CAN_RxHeaderTypeDef *header, const uint8_t *data);
+
+// void decode_RPM(const uint8_t *data);
+// void decode_selected_gear(const uint8_t *data);
+// void decode_oil_temp(const uint8_t *data);
+// void decode_current_speed(const uint8_t *data);
 
 #endif
