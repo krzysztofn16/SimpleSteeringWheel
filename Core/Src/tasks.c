@@ -191,21 +191,10 @@ void send_can_task(){
     HAL_StatusTypeDef message_status;
     uint8_t full_byte_cntr = 0;
 
-    CAN_TxHeaderTypeDef TxHeaderBis;
-    TxHeaderBis.DLC = CAN_DLC_GENERIC; // data length
-    TxHeaderBis.IDE = CAN_ID_STD;
-    TxHeaderBis.RTR = CAN_RTR_DATA;
-    TxHeaderBis.StdId = 0x100;
-    int flag = 0;
-
     // === Potentiometer ADC Read of steer position ===
     if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
     {
       adc_value = HAL_ADC_GetValue(&hadc1); // 0–4095
-      if(adc_value>4000){
-        // HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-        flag = 1;
-      }
     }
     // convert data from dec to hex array 0-4095 - full_byte_cntr*0xFF+rest_provided = adc_value
     while(adc_value>0xFF){
@@ -217,10 +206,6 @@ void send_can_task(){
     TxData_SteerPosition[1] = adc_value;
 
     message_status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_SteerPosition, &TxMailbox);
-    if(flag==1){
-        HAL_CAN_AddTxMessage(&hcan, &TxHeaderBis, TxData_SteerPosition, &TxMailbox);
-        flag = 0;
-    }
 
     if(message_status != HAL_OK){
         HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET);

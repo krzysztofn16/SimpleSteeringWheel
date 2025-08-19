@@ -46,7 +46,8 @@ static void decode_RPM(const uint8_t *data)
 
     // Store in global app model or trigger some logic
     g_engine_status.rpm = rpm;
-    HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET);
 
     // TODO:
     // if (rpm > 6000) {
@@ -59,18 +60,7 @@ static void decode_selected_gear(const uint8_t *data)
 
     g_engine_status.select_gear = select_gear;
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-    HAL_Delay(200);
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
-    HAL_Delay(200);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-    HAL_Delay(200);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
-    HAL_Delay(200);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET);
-    HAL_Delay(200);
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
-    HAL_Delay(200);
-
 
     //TODO: 
     //      add some cybersecurity to cover sleected gear

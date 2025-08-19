@@ -22,9 +22,4 @@ extern uint8_t TxData_SteerPosition[CAN_DLC_GENERIC];
 
 void can_receive_handler(const CAN_RxHeaderTypeDef *header, const uint8_t *data);
 
-// void decode_RPM(const uint8_t *data);
-// void decode_selected_gear(const uint8_t *data);
-// void decode_oil_temp(const uint8_t *data);
-// void decode_current_speed(const uint8_t *data);
-
 #endif
