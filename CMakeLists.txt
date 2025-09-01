@@ -52,6 +52,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/drive_modes_fsm.c
     Core/Src/can_database.c
     Core/Src/app_system_variables.c
+    Core/Src/drive_physics.c
     
 )
 
@@ -71,3 +72,8 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+
+# Only add unit tests when building on the host (no ARM toolchain)
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE)
+    add_subdirectory(Test)
+endif()
