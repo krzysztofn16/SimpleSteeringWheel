@@ -49,7 +49,5 @@ int main() {
     printf("Min ratio calculation - Test passed!\n");
 
     printf("===================================\n\n");
-
-
     return 0;
 }
