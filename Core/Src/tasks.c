@@ -109,7 +109,7 @@ void check_buttons(void){
                 //click&hold - needs to be hold for a almost second so 300count 1sec
                 if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x01)){
                     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET); // turn ON LED (active-low)
-                    status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_TurnOnSportESCOff, &TxMailbox);
+                    status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_ESCOff, &TxMailbox);
                     //error_check
                     if(status == HAL_ERROR){
                         error_counter++;

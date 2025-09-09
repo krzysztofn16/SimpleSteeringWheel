@@ -15,7 +15,7 @@ extern uint8_t TxData_Comfort_Mode[CAN_DLC_GENERIC];
 extern uint8_t TxData_Eco_Mode[CAN_DLC_GENERIC];        
 extern uint8_t TxData_Sport_Mode[CAN_DLC_GENERIC];      
 extern uint8_t TxData_Super_Sport_Mode[CAN_DLC_GENERIC];
-extern uint8_t TxData_TurnOnSportESCOff[CAN_DLC_GENERIC];
+extern uint8_t TxData_ESCOff[CAN_DLC_GENERIC];
 extern uint8_t TxData_TurnOnWhipers[CAN_DLC_GENERIC];
 extern uint8_t TxData_Whipers_CleanSpray[CAN_DLC_GENERIC];
 extern uint8_t TxData_WheelAngle[CAN_DLC_GENERIC];
