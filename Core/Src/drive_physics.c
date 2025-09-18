@@ -2,6 +2,20 @@
 
 // helper functions
 
+PHYSICS_CALC_StatusTypeDef potentiometer_to_rad_conversion(uint32_t adc_value, float* wheel_steer_angle)
+{
+    PHYSICS_CALC_StatusTypeDef status = PHYSICS_CALC_OK;
+    uint16_t oldRange = steer_params.potentiometer_range_max - potentiometer_range_min;
+    uint16_t newRange = steer_params.sterring_wheel_angle_max-steer_params.sterring_wheel_angle_min;
+    float wheel_steer_angle_here = ((adc_value-potentiometer_range_min)*newRange/oldRange) + steer_params.sterring_wheel_angle_min;
+    
+    *wheel_steer_angle = DEG2RAD(wheel_steer_angle_here);
+
+    if(*wheel_steer_angle > RADMAX) status = PHYSICS_CALC_OUT_OF_RANGE;
+
+    return status;
+}
+
 float calculate_steer_ratio()
 {
     float norm_curr_speed;

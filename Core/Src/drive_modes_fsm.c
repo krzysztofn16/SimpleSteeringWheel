@@ -12,10 +12,17 @@ void DriveModeFSM_Init(void) {
 
 HAL_StatusTypeDef DriveModeFSM_Switch(void) {
     HAL_StatusTypeDef status = HAL_ERROR;
-    current_mode = current_mode + 1;
+    current_mode++;
+
+    if(current_mode>2) current_mode=0;
 
     switch(current_mode) {
         case DRIVE_MODE_COMFORT:
+        /*  
+            TODO:
+            add some delay to not instantly change mode to center, just after some time
+            maybe then add return with info about what message to send
+        */
             status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_Comfort_Mode, &TxMailbox);
             break;
         case DRIVE_MODE_ECO:

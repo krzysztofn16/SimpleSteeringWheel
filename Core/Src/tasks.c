@@ -1,5 +1,7 @@
 #include "tasks.h"
 
+uint8_t job_done = 0;
+
 // Actual task implementations: task executed every 20ms
 void check_buttons(void){
 
@@ -72,16 +74,22 @@ void check_buttons(void){
                     buttons[i].state = 0x0;
                 }
                 //click&hold - needs to be hold for a almost second so 300count 1sec
-                if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x01)){
+                else if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x01)){
                     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET); // turn ON LED (active-low)
                     status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_TurnOnRadio, &TxMailbox);
+
                 //click&hold - button holded and released
                 }else if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x00)){
                     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET); // turn OFF LED
+                    HAL_Delay(100);
+                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET); // turn ON LED (active-low)
+                    HAL_Delay(100);
+                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET); // turn OFF LED
+                    
                     buttons[i].state = 0x0;
                 }
-
                 break;
+
             case 1:
                 button_counter = buttons[i].state>>=1;
                 sample = HAL_GPIO_ReadPin(buttons[i].port, buttons[i].pin);
@@ -96,8 +104,8 @@ void check_buttons(void){
                 }
 
                 //single click - needs to count 10
-                if(button_counter > BUTTON_SINGLE_CLICK && button_counter < BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0)){
-                    //status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_SwitchDriveMode, &TxMailbox);
+                if(button_counter > BUTTON_SINGLE_CLICK && button_counter < BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x00)){
+                    
                     status = DriveModeFSM_Switch();
                     //error_check
                     if(status == HAL_ERROR){
@@ -107,18 +115,21 @@ void check_buttons(void){
                 }
 
                 //click&hold - needs to be hold for a almost second so 300count 1sec
-                if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x01)){
-                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET); // turn ON LED (active-low)
+                else if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x01) && job_done == 0){
+                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_RESET); // turn ON LED (active-low)
                     status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_ESCOff, &TxMailbox);
+                    job_done = 1;
+                    HAL_Delay(100);
+                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET); // turn OFF LED
                     //error_check
                     if(status == HAL_ERROR){
                         error_counter++;
                     }
-                    buttons[i].state = 0x0;
+
                 //click&hold - button holded and released
-                }else if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x00)){
-                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET); // turn OFF LED
+                }else if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x00) && job_done == 1){
                     buttons[i].state = 0x0;
+                    job_done = 0;
                 }
                 break;
 
@@ -137,27 +148,29 @@ void check_buttons(void){
                 }
 
                 //single click - needs to count 10
-                if(button_counter > BUTTON_SINGLE_CLICK && button_counter < BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0)){
-                    status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_TurnOnWhipers, &TxMailbox);
-                    //error_check
-                    if(status == HAL_ERROR){
-                        error_counter++;
+                if(button_counter > BUTTON_SINGLE_CLICK && button_counter < BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x00)){
+                    if(job_done == 0) // whipers to turn on
+                    {   
+                        TxData_TurnXWhipers[1] |= 0x01; 
+                        status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_TurnXWhipers, &TxMailbox);
+                        job_done = 1;
+                    }else{ // whipers to turn off
+                        TxData_TurnXWhipers[1] = 0x00;
+                        status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_TurnXWhipers, &TxMailbox);
+                        job_done = 0;
                     }
+                    
                     buttons[i].state = 0x0;
                 }
 
                 //click&hold - needs to be hold for a almost second so 300count 1sec
-                if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x01)){
-                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_RESET); // turn ON LED (active-low)
+                else if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x01)){
+                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_RESET); // turn ON LED (active-low)
                     status = HAL_CAN_AddTxMessage(&hcan, &TxHeader, TxData_Whipers_CleanSpray, &TxMailbox);
-                    //error_check
-                    if(status == HAL_ERROR){
-                        error_counter++;
-                    }
-                    buttons[i].state = 0x0;
+                    
                 //click&hold - button holded and released
                 }else if(button_counter>BUTTON_HOLD_1sec && ((buttons[i].state&0x01) == 0x00)){
-                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_7, GPIO_PIN_SET); // turn OFF LED
+                    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_SET); // turn OFF LED
                     buttons[i].state = 0x0;
                 }
                 break;
@@ -197,8 +210,8 @@ void send_can_task(){
     uint32_t adc_value;
     HAL_StatusTypeDef message_status;
     float wheel_steer_angle;
-    HAL_StatusTypeDef calculation_status;
     Real_wheel_angle real_wheel_angle;
+    PHYSICS_CALC_StatusTypeDef calc_status;
 
     // === Potentiometer ADC Read of steer position ===
     if (HAL_ADC_PollForConversion(&hadc1, 10) == HAL_OK)
@@ -206,42 +219,29 @@ void send_can_task(){
       adc_value = HAL_ADC_GetValue(&hadc1); // 0–4095
     }
     // claculate angle which steer is turn and convert
-    uint16_t oldRange = steer_params.potentiometer_range_max - potentiometer_range_min;
-    uint16_t newRange = steer_params.sterring_wheel_angle_max-steer_params.sterring_wheel_angle_min;
-    wheel_steer_angle = ((adc_value-potentiometer_range_min)*newRange/oldRange) + steer_params.sterring_wheel_angle_min;
-    wheel_steer_angle = DEG2RAD(wheel_steer_angle);
+    calc_status = potentiometer_to_rad_conversion(adc_value, &wheel_steer_angle);
 
     // calculate steer ratio based on current speed
     turn_params.turn_ratio = calculate_steer_ratio();
 
     // calculate bicykle wheel angle from sterring wheel angle
     turn_params.bicycle_steer_angle = wheel_steer_angle/turn_params.turn_ratio;
-    // optional: safety clamp (should never exceed physical wheel limits)
-    // if (turn_params.bicycle_steer_angle >  35.0) turn_params.bicycle_steer_angle =  35.0;
-    // if (turn_params.bicycle_steer_angle < -35.0) turn_params.bicycle_steer_angle = -35.0;
-    //                  update above clamps to radians rather than current degrees
 
     // calculate akerman angle for each wheel based on bicycle steer angle
-    calculation_status = calculate_turn_angle_each_wheel(&real_wheel_angle);
+    calc_status = calculate_turn_angle_each_wheel(&real_wheel_angle);
 
-    // NICE IDEA BUT NOT FOR THIS
-    // convert data from dec to hex array 0-4095 - full_byte_cntr*0xFF+rest_provided = adc_value
-    // while(adc_value>0xFF){
-
-    //     adc_value -= 0xFF;
-    //     full_byte_cntr++;
-    // }
-    // TxData_SteerPosition[0] = full_byte_cntr;
-    // TxData_SteerPosition[1] = adc_value;
     memcpy(&TxData_WheelAngle[0],&real_wheel_angle.left_wheel, 4);
     memcpy(&TxData_WheelAngle[4],&real_wheel_angle.right_wheel, 4);
     memcpy(&TxData_TurnParams[0],&turn_params.turn_ratio, 4);
 
-    message_status = HAL_CAN_AddTxMessage(&hcan, &TxHeaderTxData_WheelAngle, TxData_WheelAngle, &TxMailbox);
-    message_status = HAL_CAN_AddTxMessage(&hcan, &TxHeaderTxData_TurnParams, TxData_TurnParams, &TxMailbox);
+    if(g_engine_status.engine_on == true){
 
-    if(message_status != HAL_OK){
-        Error_Handler();
+        message_status = HAL_CAN_AddTxMessage(&hcan, &TxHeaderTxData_WheelAngle, TxData_WheelAngle, &TxMailbox);
+        message_status = HAL_CAN_AddTxMessage(&hcan, &TxHeaderTxData_TurnParams, TxData_TurnParams, &TxMailbox);
+
+        if(message_status != HAL_OK || calc_status != PHYSICS_CALC_OK){
+            Error_Handler();
+        }
     }
     // ================================================
 }
@@ -258,7 +258,7 @@ void read_can_messages(void)
 
 // helper functions
 
-HAL_StatusTypeDef calculate_turn_angle_each_wheel(Real_wheel_angle *rwa){
+PHYSICS_CALC_StatusTypeDef calculate_turn_angle_each_wheel(Real_wheel_angle *rwa){
     // GOT bicycle steer angle
     // calculate bicycle curvature
     double kappa = tan(turn_params.bicycle_steer_angle)/turn_params.wheelbase_m;
@@ -287,5 +287,5 @@ HAL_StatusTypeDef calculate_turn_angle_each_wheel(Real_wheel_angle *rwa){
             rwa->right_wheel = (float)RAD2DEG(delta_in);
         }
     }
-    return HAL_OK;
+    return PHYSICS_CALC_OK;
 }
