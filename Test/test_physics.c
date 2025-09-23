@@ -1,31 +1,39 @@
-// #include "tasks.h"
-// #include <assert.h>
-
-// int main(int argc, char **argv)
-// {
-//     // struct Counter* c = counter();
-//     // assert(c);
-
-//     // assert(value(c) == 0);
-
-//     // increment(c);
-//     // assert(value(c) == 1);
-
-//     assert()
-
-//     return 0;
-// }
 #include <drive_physics.h>
 #include <math.h>
 #include <assert.h>
 #include <stdio.h>
 
 #define ROUND(x) roundf(x * 100.0f) / 100.0f
+#define ROUNDD(x) roundf(x * 1.0f) / 1.0f
 
 float test_variable = 0;
 
 int main() {
     printf("Running physics test...\n");
+
+    printf("===================================\n");
+    printf("Calculation potentiometer to radians conversion testing!\n");
+
+    uint32_t adc_value;
+    float wheel_steer_angle;
+    
+    adc_value = 0;
+    potentiometer_to_rad_conversion(adc_value, &wheel_steer_angle);
+    printf("%f  -- ", ROUND(wheel_steer_angle));
+    assert(ROUND(wheel_steer_angle) == ROUND(DEG2RAD(steer_params.sterring_wheel_angle_min)));
+    printf("Max left turn - Test passed!\n");
+
+    adc_value = 4095;
+    potentiometer_to_rad_conversion(adc_value, &wheel_steer_angle);
+    printf("%f  -- ", ROUND(wheel_steer_angle));
+    assert(ROUND(wheel_steer_angle) == ROUND(DEG2RAD(steer_params.sterring_wheel_angle_max)));
+    printf("Max left turn - Test passed!\n");
+
+    adc_value = 2048;
+    potentiometer_to_rad_conversion(adc_value, &wheel_steer_angle);
+    printf("%f  -- ", ROUNDD(wheel_steer_angle));
+    assert(ROUNDD(wheel_steer_angle) == 0.0f);
+    printf("Neutral position - Test passed!\n");
 
     printf("===================================\n");
     printf("Calculation turn ratio parameter testing!\n");
