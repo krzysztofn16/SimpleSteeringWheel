@@ -13,12 +13,12 @@
 #define BUTTON_SINGLE_CLICK 1
 #define BUTTON_HOLD_1sec 75 //300 - 4sec
 
-typedef struct real_wheel_angle{
-    float right_wheel;
-    float left_wheel;
-} Real_wheel_angle;
+// typedef struct real_wheel_angle{
+//     float right_wheel;
+//     float left_wheel;
+// } Real_wheel_angle;
 
-PHYSICS_CALC_StatusTypeDef calculate_turn_angle_each_wheel(Real_wheel_angle *rwa);
+// PHYSICS_CALC_StatusTypeDef calculate_turn_angle_each_wheel(Real_wheel_angle *rwa);
 
 void check_buttons(void);
 void send_can_task(void);

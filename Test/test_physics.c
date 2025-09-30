@@ -57,5 +57,37 @@ int main() {
     printf("Min ratio calculation - Test passed!\n");
 
     printf("===================================\n\n");
+    printf("Calculation turn angle each wheel parameters testing!\n");
+
+    Real_wheel_angle real_wheel_angle;
+    turn_params.bicycle_steer_angle = -2.36; // left turn
+
+    calculate_turn_angle_each_wheel(&real_wheel_angle);
+    printf("%f  left wheel --  ", real_wheel_angle.left_wheel);
+    printf("%f  right wheel --  ",real_wheel_angle.right_wheel);
+    assert(real_wheel_angle.left_wheel == 36.712891f);
+    assert(real_wheel_angle.right_wheel == 56.007954f);
+    printf("Turn angle max left - Test passed!\n");
+
+    turn_params.bicycle_steer_angle = 2.36; // right turn
+
+    calculate_turn_angle_each_wheel(&real_wheel_angle);
+    printf("%f  left wheel --  ", real_wheel_angle.left_wheel);
+    printf("%f  right wheel --  ",real_wheel_angle.right_wheel);
+    assert(real_wheel_angle.left_wheel == 56.007954f);
+    assert(real_wheel_angle.right_wheel == 36.712891f);
+    printf("Turn angle max left - Test passed!\n");
+
+    turn_params.bicycle_steer_angle = 0; // right turn
+
+    calculate_turn_angle_each_wheel(&real_wheel_angle);
+    printf("%f  left wheel --  ", real_wheel_angle.left_wheel);
+    printf("%f  right wheel --  ",real_wheel_angle.right_wheel);
+    assert(real_wheel_angle.left_wheel == 0);
+    assert(real_wheel_angle.right_wheel == 0);
+    printf("Turn angle max left - Test passed!\n");
+
+    printf("===================================\n\n");
+
     return 0;
 }

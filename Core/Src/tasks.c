@@ -257,35 +257,3 @@ void read_can_messages(void)
 // }
 
 // helper functions
-
-PHYSICS_CALC_StatusTypeDef calculate_turn_angle_each_wheel(Real_wheel_angle *rwa){
-    // GOT bicycle steer angle
-    // calculate bicycle curvature
-    double kappa = tan(turn_params.bicycle_steer_angle)/turn_params.wheelbase_m;
-    if(fabs(kappa)<1e-9){
-        //going straight
-        rwa->left_wheel  = 0;
-        rwa->right_wheel = 0;
-    } else {
-        // turn bicycle radius calculate
-        double bic_radius = 1.0 / fabs(kappa);
-
-        // Ackerman inner/outer wheel angles rad
-        double R_inner = bic_radius - (double)turn_params.track_m/2.0;
-        double R_outer = bic_radius + (double)turn_params.track_m/2.0;
-    
-        // inner/outer wheel steer angles
-        double delta_in  = atan((double)turn_params.wheelbase_m / R_inner);
-        double delta_out = atan((double)turn_params.wheelbase_m / R_outer);
-    
-        // assign inner/outer depending on turn direction
-        if(turn_params.bicycle_steer_angle > 0){ // left turn
-            rwa->left_wheel  = (float)RAD2DEG(delta_in);
-            rwa->right_wheel = (float)RAD2DEG(delta_out);
-        } else {
-            rwa->left_wheel  = (float)RAD2DEG(delta_out);
-            rwa->right_wheel = (float)RAD2DEG(delta_in);
-        }
-    }
-    return PHYSICS_CALC_OK;
-}
