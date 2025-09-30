@@ -6,3 +6,6 @@ build_tests/
 Drivers/
 
 .vscode/
+
+# python GUI
+pythonGUI/automotiveGUI/
